@@ -446,32 +446,49 @@ function save() {
   saveTimer = setTimeout(pushCloud, 300);
 }
 
+let pushing = false;
 async function pushCloud() {
   if (!DOC) return setSync('offline');
   if (!navigator.onLine) return setSync('offline');
+  if (pushing) return;                  // já há um envio em curso; ele reenvia ao terminar se preciso
+  pushing = true;
   const seqAtStart = changeSeq;
   setSync('syncing');
+  // Se o servidor demorar a confirmar, avisa em vez de ficar "Sincronizando…" para sempre
+  const slow = setTimeout(() => setSync('pending'), 15000);
+  let ok = false;
   try {
     await DOC.set(clone(state));
-    if (changeSeq === seqAtStart) dirty = false; // se houve edição durante o envio, continua pendente
-    setSync('online');
+    ok = true;
   } catch (e) {
-    console.error(e);
-    setSync('offline');
+    console.error('Falha ao sincronizar com o Firestore:', e);
+  } finally {
+    clearTimeout(slow);
+    pushing = false;
   }
+  if (!ok) return setSync('offline');
+  if (changeSeq === seqAtStart) { dirty = false; setSync('online'); }
+  else pushCloud();                     // houve edição durante o envio: manda a versão mais nova
 }
 
 function startListener() {
   if (!DOC) return;
-  DOC.onSnapshot(snap => {
-    if (!snap.exists) { if (!IS_BUYER) { dirty = true; pushCloud(); } return; }
+  DOC.onSnapshot({ includeMetadataChanges: true }, snap => {
+    if (!snap.exists) {
+      // Só cria o documento se o SERVIDOR confirmou que ele não existe (não por cache vazio offline)
+      if (!IS_BUYER && !snap.metadata.fromCache) { dirty = true; pushCloud(); }
+      return;
+    }
     if (snap.metadata.hasPendingWrites || dirty) return; // não sobrescreve edição local em curso
-    state = normalize(snap.data());
+    if (!pushing) setSync(snap.metadata.fromCache ? 'syncing' : 'online');
+    const incoming = snap.data();
+    if (JSON.stringify(normalize(clone(incoming))) === JSON.stringify(state)) return; // só mudou metadado
+    state = normalize(incoming);
     persistLocal();
     if (IS_BUYER) return buyerOnRemote();
     if (isTyping()) { pendingRender = true; return; }
     render();
-  }, () => setSync('offline'));
+  }, err => { console.error('Listener do Firestore:', err); setSync('offline'); });
 }
 
 function setSync(s) {
@@ -479,6 +496,7 @@ function setSync(s) {
   if (!dot || !txt) return;
   const offline = !navigator.onLine || s === 'offline' || !DOC;
   const [cls, label] = offline ? ['bg-amber-400', 'Offline (local)']
+    : s === 'pending' ? ['bg-amber-400 animate-pulse', 'Envio pendente…']
     : s === 'syncing' ? ['bg-blue-400 animate-pulse', 'Sincronizando…']
     : ['bg-emerald-400', 'Sincronizado'];
   dot.className = 'w-1.5 h-1.5 rounded-full ' + cls;
