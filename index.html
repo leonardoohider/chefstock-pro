@@ -12,6 +12,15 @@
 <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/2855/2855365.png">
 <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/2855/2855365.png">
 
+<script>
+  /* Aplica o tema antes de desenhar a página (evita "piscar" claro ao abrir no escuro) */
+  (function () {
+    var t = 'auto';
+    try { t = localStorage.getItem('chefstock_theme') || 'auto'; } catch (e) {}
+    var dark = t === 'dark' || (t === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+    if (dark) document.documentElement.classList.add('dark');
+  })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <script src="https://cdn.tailwindcss.com"></script>
@@ -105,6 +114,125 @@
 
   /* Catálogo sticky em telas grandes */
   @media (min-width: 1024px) { #panel-catalogo { position: sticky; top: 1rem; } }
+
+  /* ================= REPAGINAÇÃO v2: mais confortável para o dia a dia ================= */
+  body { background: #f3f4f1; }
+  .bg-zinc-100\/95 { background-color: rgba(243,244,241,.95) !important; }
+  /* Textos minúsculos ficam um pouco maiores (melhor leitura na correria) */
+  .text-\[9px\]  { font-size: 10.5px !important; }
+  .text-\[10px\] { font-size: 11.5px !important; }
+  .text-\[11px\] { font-size: 12px !important; }
+  .text-xs { font-size: .8rem !important; }
+  .lbl { font-size: 11px; }
+
+  /* Cabeçalho mais limpo */
+  .app-header { padding: calc(.8rem + env(safe-area-inset-top)) 1rem .8rem; }
+  .logo { width: 2.35rem; height: 2.35rem; border-radius: .8rem; }
+  .title { font-size: 1.1rem; }
+  .sub { font-size: 11px; }
+  .chip-dark { padding: .45rem .85rem; font-size: .8rem; }
+
+  /* Botões e alvos de toque maiores */
+  .btn { font-size: .85rem; border-radius: .9rem; padding: .7rem 1.1rem; }
+  .btn-sm { padding: .5rem .8rem; font-size: .78rem; border-radius: .75rem; }
+  .icon-btn { width: 36px; height: 36px; border-radius: .75rem; }
+  .qty-ctl { border-radius: 1rem; padding: 3px; gap: 3px; }
+  .qty-btn { width: 40px; height: 40px; border-radius: .8rem; font-size: 1.15rem; }
+  .qty-val { min-width: 42px; font-size: 1.1rem; }
+  .chk { width: 30px; height: 30px; border-radius: 9px; }
+
+  /* Cartões mais suaves */
+  .card { border-radius: 1.25rem; border-color: #e7e7e4; box-shadow: 0 1px 3px rgba(0,0,0,.05), 0 4px 14px -8px rgba(0,0,0,.08); }
+  .prod-row { padding: .65rem .8rem !important; border-radius: 1rem !important; }
+  .prod-row [data-act="prod-name"] { font-size: .98rem; }
+
+  /* Navegação inferior maior e mais clara */
+  .bottom-nav { height: calc(4.6rem + env(safe-area-inset-bottom)); }
+  .nav-btn { font-size: 11.5px; gap: 5px; }
+  .nav-pill { width: 58px; height: 32px; font-size: 1.05rem; }
+  .nav-pill i { font-size: 1.05rem !important; }
+  .nav-badge { top: 6px; left: calc(50% + 12px); font-size: 11px; }
+
+  /* Sub-abas e campos de busca */
+  .sub-btn { padding: .65rem; font-size: .85rem; border-radius: .75rem; }
+  #search, [data-quick], #hist-input { font-size: .9rem !important; padding-top: .7rem !important; padding-bottom: .7rem !important; border-radius: .9rem !important; }
+
+  /* Filtro rápido "Só com pedido" */
+  .chip-active-on { background: #10b981 !important; color: #09090b !important; border-color: #10b981 !important; }
+
+  /* Seletor de tema */
+  .theme-opt { display: flex; align-items: center; gap: .8rem; width: 100%; padding: .85rem 1rem; border-radius: 1rem; border: 2px solid #e4e4e7; font-weight: 800; font-size: .9rem; text-align: left; }
+  .theme-opt i { width: 2.2rem; height: 2.2rem; border-radius: .7rem; display: inline-flex; align-items: center; justify-content: center; background: #f4f4f5; }
+  .theme-opt.on { border-color: #10b981; background: rgba(16,185,129,.08); }
+  .theme-opt.on i { background: #10b981; color: #09090b; }
+
+  /* ================= TEMA ESCURO ================= */
+  html.dark { color-scheme: dark; }
+  html.dark body, html.dark body.bg-zinc-100 { background: #0f0f12; color: #e4e4e7; }
+  /* Barras fixas do topo com a MESMA cor do fundo da página (sem "caixa preta") */
+  html.dark .bg-zinc-100\/95 { background-color: rgba(15,15,18,.9) !important; }
+
+  /* Superfícies */
+  html.dark .bg-white, html.dark .card, html.dark .qty-ctl, html.dark .chk:not(.on),
+  html.dark #modal > div, html.dark .focus\:bg-white:focus { background-color: #18181b; }
+  html.dark .bg-zinc-50, html.dark .bg-zinc-50\/60, html.dark .bg-zinc-100, html.dark .bg-zinc-100\/80,
+  html.dark .bg-zinc-200\/80, html.dark .btn-ghost, html.dark .qty-btn:not(.dark), html.dark .theme-opt i { background-color: #232327; }
+  html.dark .bg-zinc-300 { background-color: #3f3f46; }
+  html.dark .hover\:bg-zinc-200:hover, html.dark .btn-ghost:hover { background-color: #2e2e33; }
+  html.dark .btn-ghost { color: #e4e4e7; border: 1px solid #2e2e33; }
+  html.dark .hover\:bg-emerald-50:hover { background-color: rgba(16,185,129,.14); }
+  html.dark .hover\:bg-amber-50:hover { background-color: rgba(245,158,11,.14); }
+
+  /* Bordas */
+  html.dark .card, html.dark .qty-ctl, html.dark .chk:not(.on), html.dark .border-zinc-100, html.dark .border-zinc-200,
+  html.dark .border-zinc-200\/80, html.dark .border-zinc-200\/60, html.dark .border-zinc-300, html.dark .border-zinc-300\/60,
+  html.dark .theme-opt:not(.on) { border-color: #2e2e33; }
+  html.dark .divide-zinc-100 > :not([hidden]) ~ :not([hidden]) { border-color: #26262b; }
+  html.dark .focus\:border-zinc-900:focus, html.dark .focus\:border-zinc-300:focus { border-color: #10b981; }
+
+  /* Textos */
+  html.dark .text-zinc-950, html.dark .text-zinc-900, html.dark .text-zinc-800 { color: #f4f4f5; }
+  html.dark .text-zinc-700, html.dark .text-zinc-600 { color: #d4d4d8; }
+  html.dark .text-zinc-500 { color: #a1a1aa; }
+  html.dark .text-zinc-400, html.dark .placeholder-zinc-400::placeholder { color: #85858e; }
+  html.dark .hover\:text-zinc-900:hover, html.dark .hover\:text-zinc-700:hover { color: #fff; }
+
+  /* Botões e elementos "pretos" ganham contraste no fundo escuro */
+  html.dark .btn-dark, html.dark .qty-btn.dark, html.dark .bg-zinc-950.text-white { background-color: #34343a; color: #fff; }
+  html.dark .btn-dark:hover { background-color: #45454c; }
+  html.dark .bg-zinc-950.text-white.border-zinc-950, html.dark [data-act="master-chip"].bg-zinc-950,
+  html.dark .sub-btn.on { background-color: #10b981; color: #09090b; border-color: #10b981; }
+  html.dark .sub-btn { color: #a1a1aa; }
+  html.dark .icon-btn:hover { background: #2e2e33; color: #fff; }
+  html.dark .icon-btn.danger:hover { background: rgba(244,63,94,.15); color: #fb7185; }
+  html.dark .toast { background: #27272a; border: 1px solid #3f3f46; }
+
+  /* Cores de status suaves */
+  html.dark .bg-amber-50, html.dark .bg-amber-50\/70 { background-color: rgba(245,158,11,.12); }
+  html.dark .bg-amber-100 { background-color: rgba(245,158,11,.22); }
+  html.dark .bg-emerald-50 { background-color: rgba(16,185,129,.12); }
+  html.dark .bg-rose-50, html.dark .bg-rose-50\/70 { background-color: rgba(244,63,94,.12); }
+  html.dark .bg-blue-50 { background-color: rgba(59,130,246,.12); }
+  html.dark .border-amber-200, html.dark .border-amber-200\/80, html.dark .border-amber-300 { border-color: rgba(245,158,11,.35); }
+  html.dark .border-rose-200 { border-color: rgba(244,63,94,.35); }
+  html.dark .border-emerald-200 { border-color: rgba(16,185,129,.35); }
+  html.dark .border-blue-200 { border-color: rgba(59,130,246,.35); }
+  html.dark .text-amber-900, html.dark .text-amber-700 { color: #fcd34d; }
+  html.dark .text-amber-600 { color: #fbbf24; }
+  html.dark .text-rose-900, html.dark .text-rose-700 { color: #fda4af; }
+  html.dark .text-rose-600 { color: #fb7185; }
+  html.dark .text-emerald-950, html.dark .text-emerald-700 { color: #6ee7b7; }
+  html.dark .text-emerald-600 { color: #34d399; }
+  html.dark .text-blue-900, html.dark .text-blue-700 { color: #93c5fd; }
+  html.dark .urgent-card { background: rgba(244,63,94,.14) !important; border-color: #f43f5e !important; }
+  html.dark .checked-row { background: rgba(16,185,129,.12) !important; }
+  html.dark .mention-tag { background: rgba(245,158,11,.18); border-color: rgba(245,158,11,.4); color: #fcd34d; }
+
+  /* Catálogo */
+  html.dark .pill-chip:not(.pill-on) { background: #232327; border-color: #3f3f46; color: #e4e4e7; }
+  html.dark .pill-chip:not(.pill-on) .pill-btn { background: #2e2e33; color: #d4d4d8; }
+  html.dark .prod-handle, html.dark .cat-handle, html.dark .drag-handle { color: #52525b; }
+  html.dark .drop-hover { background: rgba(16,185,129,.12) !important; }
 </style>
 </head>
 
@@ -120,7 +248,10 @@
         <p class="sub">Modo comprador · apenas conferência</p>
       </div>
     </div>
-    <button data-act="buyer-close" class="btn btn-red btn-sm"><i class="fa-solid fa-broom"></i> Zerar</button>
+    <div class="flex items-center gap-1.5 shrink-0">
+      <button data-act="theme" class="chip-dark" title="Tema claro/escuro" aria-label="Tema"><i data-theme-icon class="fa-solid fa-circle-half-stroke text-emerald-400"></i></button>
+      <button data-act="buyer-close" class="btn btn-red btn-sm"><i class="fa-solid fa-broom"></i> Zerar</button>
+    </div>
   </header>
 
   <div id="buyer-banner" class="hidden bg-amber-500 text-zinc-950 px-4 py-3 border-b-2 border-amber-600 shrink-0">
@@ -158,12 +289,12 @@
       <div class="min-w-0">
         <div class="flex items-center gap-2">
           <h1 class="title">ChefStock <span class="text-emerald-400 font-semibold">Pro</span></h1>
-          <span class="hidden sm:inline-flex"><span class="sync-badge"><span id="sync-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span id="sync-text">Sincronizado</span></span></span>
         </div>
-        <p class="sub">Kitchen Inventory System</p>
+        <p class="sub flex items-center gap-1.5"><span class="sync-badge"><span id="sync-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span id="sync-text">Sincronizado</span></span><span id="hello" class="hidden sm:inline"></span></p>
       </div>
     </div>
     <div class="flex items-center gap-1.5 shrink-0">
+      <button data-act="theme" class="chip-dark" title="Tema claro/escuro" aria-label="Tema"><i data-theme-icon class="fa-solid fa-circle-half-stroke text-emerald-400"></i></button>
       <button data-act="tpl-open" class="chip-dark text-amber-400" title="Pedidos padrão"><i class="fa-solid fa-star text-[11px]"></i><span class="hidden sm:inline text-zinc-200">Modelos</span></button>
       <button data-act="tab" data-tab="lista" class="chip-dark"><i class="fa-solid fa-basket-shopping text-emerald-400"></i><span>Ativos</span><span id="header-active-count" class="count">0</span></button>
     </div>
@@ -402,7 +533,7 @@ let undoStack = [], redoStack = [];
 let dirty = false, changeSeq = 0, saveTimer = null, pendingRender = false;
 
 const ui = {
-  tab: 'estoque', sub: 'fornecedores', catFilter: 'ALL', masterGroup: 'ALL',
+  tab: 'estoque', sub: 'fornecedores', catFilter: 'ALL', masterGroup: 'ALL', onlyActive: false,
   search: '', histSearch: '', noteSearch: '', collapsed: {}
 };
 const buyerUi = { tab: 'lista', cat: FORN_PARAM, ack: null, pendingDiff: null };
@@ -582,6 +713,44 @@ function closeModal() {
 function confirmModal(title, body, ok, tone, fn) { modal({ title, body: `<p>${body}</p>`, ok, tone, onOk: fn }); }
 
 /* =====================================================================
+   TEMA CLARO / ESCURO (padrão: segue o sistema)
+   ===================================================================== */
+const THEME_KEY = 'chefstock_theme';
+const THEMES = {
+  auto:  { icon: 'fa-circle-half-stroke', label: 'Automático (sistema)', hint: 'Segue o modo claro/escuro do celular ou computador' },
+  light: { icon: 'fa-sun',                label: 'Claro',                hint: 'Sempre claro, bom para ambientes iluminados' },
+  dark:  { icon: 'fa-moon',               label: 'Escuro',               hint: 'Sempre escuro, descansa a vista à noite' }
+};
+const darkMQ = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+
+function getTheme() {
+  try { const t = localStorage.getItem(THEME_KEY); return THEMES[t] ? t : 'auto'; } catch { return 'auto'; }
+}
+function applyTheme() {
+  const t = getTheme();
+  const dark = t === 'dark' || (t === 'auto' && !!darkMQ?.matches);
+  document.documentElement.classList.toggle('dark', dark);
+  document.querySelectorAll('[data-theme-icon]').forEach(i => { i.className = `fa-solid ${THEMES[t].icon} text-emerald-400`; });
+}
+function setTheme(t) {
+  try { t === 'auto' ? localStorage.removeItem(THEME_KEY) : localStorage.setItem(THEME_KEY, t); } catch {}
+  applyTheme();
+}
+function themeModal() {
+  const cur = getTheme();
+  modal({
+    title: 'Aparência',
+    body: Object.entries(THEMES).map(([k, v]) => `
+      <button data-act="theme-set" data-theme="${k}" class="theme-opt ${cur === k ? 'on' : ''}">
+        <i class="fa-solid ${v.icon}"></i>
+        <span class="min-w-0"><span class="block text-zinc-900">${v.label}</span><span class="block text-[11px] font-semibold text-zinc-500">${v.hint}</span></span>
+        ${cur === k ? '<span class="ml-auto text-emerald-600"><i class="fa-solid fa-check" style="background:none;width:auto;height:auto"></i></span>' : ''}
+      </button>`).join('')
+  });
+}
+darkMQ?.addEventListener?.('change', () => { if (getTheme() === 'auto') applyTheme(); });
+
+/* =====================================================================
    BUSCA DE PRODUTOS SEMELHANTES NO CATÁLOGO
    ===================================================================== */
 function findSimilar(raw) {
@@ -618,6 +787,9 @@ function updateBadge() {
   $('header-active-count').textContent = n;
   const w = $('badge-lista-wrap');
   if (w) w.innerHTML = `Lista Ativa${n ? ` <span class="nav-badge">${n}</span>` : ''}`;
+  const hr = new Date().getHours();
+  const hello = $('hello');
+  if (hello) hello.textContent = `${hr < 12 ? 'Bom dia' : hr < 19 ? 'Boa tarde' : 'Boa noite'} · ${n ? `${n} ${n === 1 ? 'item' : 'itens'} no pedido` : 'nenhum pedido aberto'}`;
 }
 
 function switchTab(t) {
@@ -646,20 +818,23 @@ function renderEstoque() {
       <button data-act="cat-add" class="btn btn-dark btn-sm"><i class="fa-solid fa-plus text-emerald-400"></i> Categoria</button>
     </div>
     <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-3">
+      <button data-act="only-active" class="${chipCls(false)} ${ui.onlyActive ? 'chip-active-on' : ''} flex items-center gap-1.5"><i class="fa-solid fa-basket-shopping"></i>Só com pedido</button>
+      <span class="w-px h-5 bg-zinc-300 shrink-0 mx-0.5"></span>
       <button data-act="cat-filter" data-cat="ALL" class="${chipCls(ui.catFilter === 'ALL')}">Todos</button>
       ${cats.map(c => `<button data-act="cat-filter" data-cat="${c.id}" class="${chipCls(ui.catFilter === c.id)} flex items-center gap-1.5"><span class="w-2 h-2 rounded-full" style="background:${c.color}"></span>${esc(c.name)}</button>`).join('')}
     </div>`;
 
   let shown = 0;
   cats.filter(c => ui.catFilter === 'ALL' || c.id === ui.catFilter).forEach(c => {
-    const prods = state.products.filter(p => p.categoryId === c.id && (!q || norm(p.name).includes(q)));
-    if (q && !prods.length) return;
+    const prods = state.products.filter(p => p.categoryId === c.id && (!q || norm(p.name).includes(q)) && (!ui.onlyActive || p.qty > 0));
+    if ((q || ui.onlyActive) && !prods.length) return;
     shown++;
     h += catCard(c, prods, !q && !!ui.collapsed[c.id]);
   });
 
   if (!cats.length) h += emptyBox('fa-store', 'Nenhum fornecedor cadastrado. Crie uma categoria para começar.');
-  else if (!shown) h += emptyBox('fa-magnifying-glass', 'Nenhum produto encontrado para essa busca.');
+  else if (!shown) h += emptyBox(ui.onlyActive ? 'fa-basket-shopping' : 'fa-magnifying-glass',
+    ui.onlyActive ? 'Nenhum produto com quantidade no pedido ainda.' : 'Nenhum produto encontrado para essa busca.');
 
   $('categorias').innerHTML = h;
   renderMaster();
@@ -1250,6 +1425,23 @@ function renderLista() {
         <button data-act="send-wa" class="btn btn-green py-3"><i class="fa-brands fa-whatsapp"></i> Enviar link geral</button>
       </div>
       <button data-act="copy-link" class="btn btn-ghost w-full text-[11px]"><i class="fa-solid fa-link text-emerald-600"></i> Copiar link do comprador (Lista #${state.buyerPortal.listNumber})</button>
+    </div>`;
+
+  const doneAll = active.filter(p => p.checked).length;
+  const urgAll = active.filter(p => p.urgent).length;
+  const pctAll = active.length ? Math.round(doneAll / active.length * 100) : 0;
+  h += `
+    <div class="card p-4 mb-3">
+      <div class="grid grid-cols-3 gap-2 text-center">
+        <div class="rounded-xl bg-zinc-50 py-2.5"><div class="text-xl font-extrabold text-zinc-900">${active.length}</div><div class="text-[10px] font-bold text-zinc-500 uppercase">No pedido</div></div>
+        <div class="rounded-xl bg-emerald-50 py-2.5"><div class="text-xl font-extrabold text-emerald-600">${doneAll}</div><div class="text-[10px] font-bold text-emerald-700 uppercase">Conferidos</div></div>
+        <div class="rounded-xl ${urgAll ? 'bg-rose-50' : 'bg-zinc-50'} py-2.5"><div class="text-xl font-extrabold ${urgAll ? 'text-rose-600' : 'text-zinc-400'}">${urgAll}</div><div class="text-[10px] font-bold ${urgAll ? 'text-rose-700' : 'text-zinc-500'} uppercase">Urgentes</div></div>
+      </div>
+      <div class="mt-3 flex items-center gap-2.5">
+        <div class="flex-1 h-2.5 bg-zinc-100 rounded-full overflow-hidden"><div class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width:${pctAll}%"></div></div>
+        <span class="text-xs font-extrabold text-emerald-600 shrink-0">${pctAll}%</span>
+      </div>
+      <p class="text-[10px] text-zinc-400 font-semibold mt-1.5">Toque no quadrado ✓ quando o item chegar · ajuste o recebido com − / +</p>
     </div>`;
 
   sortedCats().forEach(cat => {
@@ -1994,6 +2186,9 @@ const ACT = {
   sub: el => setSub(el.dataset.sub),
   'search-clear': () => { ui.search = ''; $('search').value = ''; $('btn-clear-search').classList.add('hidden'); renderEstoque(); },
   'cat-filter': el => { ui.catFilter = el.dataset.cat; renderEstoque(); },
+  'only-active': () => { ui.onlyActive = !ui.onlyActive; renderEstoque(); },
+  theme: () => themeModal(),
+  'theme-set': el => { setTheme(el.dataset.theme); themeModal(); },
   'cat-add': () => addCategoryModal(),
   'cat-color': el => editCategoryColor(el.dataset.cat),
   'cat-del': el => deleteCategory(el.dataset.cat),
@@ -2148,6 +2343,7 @@ document.addEventListener('focusout', () => {
    INICIALIZAÇÃO
    ===================================================================== */
 function init() {
+  applyTheme();
   $('admin-shell').classList.toggle('hidden', IS_BUYER);
   $('buyer-shell').classList.toggle('hidden', !IS_BUYER);
 
